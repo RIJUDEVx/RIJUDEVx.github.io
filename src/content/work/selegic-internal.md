@@ -1,7 +1,7 @@
 ---
 area: "Internal tools"
 title: "Selegic Internal"
-order: 3
+order: 6
 summary: "The company's time-tracking and project platform, built end to end."
 status: released
 role: "Built end to end"

@@ -1,7 +1,7 @@
 ---
 area: "Service"
 title: "Doc Gen"
-order: 4
+order: 5
 summary: "Turns Salesforce records into DOCX and PDF documents from templates, from a web editor, a public API or a button inside Salesforce. I built it."
 status: released
 role: "Built it"

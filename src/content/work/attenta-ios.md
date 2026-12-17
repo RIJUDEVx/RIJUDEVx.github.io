@@ -1,7 +1,7 @@
 ---
 area: "iOS"
 title: "AttentaFit & Attenta Yoga"
-order: 5
+order: 7
 summary: "Native iOS fitness and wellness apps. I built most of AttentaFit's features and the booking, players and sharing in Attenta Yoga."
 status: withdrawn
 role: "iOS engineer"

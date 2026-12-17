@@ -39,7 +39,7 @@ const hash = (id: string) => { let h = 2166136261; for (const c of id) h = Math.
 // Git decoration for the projects log: refs beside the title, and which commits sit on a side branch.
 // Latest release tag of each project, read from its repository on 18 Dec 2026 (CRM and Doc Gen; the rest on 12 Nov 2026). The others have no tags.
 const tags: Record<string, string> = { 'selegic-crm': 'crm-v1.0.0-alpha.17', 'selegic-internal': 'v1.6.0', 'doc-gen': 'v1.0.0-beta.10', 'switch-to-classic': 'v1.4', 'attenta-ios': '1.0.6.9' };
-const sideBranch = new Set(['selegic-internal', 'doc-gen', 'attenta-ios', 'cf-ci', 'paperless']);
+const sideBranch = new Set(['paperless', 'cf-ci', 'selegic-internal', 'attenta-ios']);
 const social = links.filter((l) => l.brand);
 // Link-preview loop (see docs/og-video.md). Seo.astro emits the og:video tags from this.
 const homeVideo = { url: '/og/home.mp4', type: 'video/mp4', width: 1200, height: 630 };

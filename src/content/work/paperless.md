@@ -1,7 +1,7 @@
 ---
 area: "Generative AI"
 title: "Paperless"
-order: 10
+order: 2
 summary: "An LLM pulls values out of PDFs, quotes the exact source for each one, and a person reviews them."
 status: opensource
 role: "Built it"

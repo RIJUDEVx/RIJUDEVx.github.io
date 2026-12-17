@@ -1,7 +1,7 @@
 ---
 area: "Open source"
 title: "cf-ci"
-order: 9
+order: 3
 summary: "Self-hosted CI that runs on your own Cloudflare account, with pipelines written in TypeScript."
 status: experimental
 role: "Built it"

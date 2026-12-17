@@ -1,7 +1,7 @@
 ---
 area: "Chrome extension"
 title: "Switch to Classic"
-order: 6
+order: 8
 summary: "A Chrome extension that switches Salesforce between Lightning and Classic. I built it as an intern and maintained it for three years."
 status: released
 role: "Main developer"

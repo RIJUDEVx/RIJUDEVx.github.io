@@ -1,7 +1,7 @@
 ---
 area: "Salesforce"
 title: "Migrata"
-order: 2
+order: 10
 summary: "Automated multi-org Salesforce data migration that replaced manual CPQ deployments with a repeatable, validated pipeline."
 status: appexchange
 role: "Built the platform"

@@ -1,7 +1,7 @@
 ---
 area: "Website"
 title: "Selegic website"
-order: 8
+order: 4
 summary: "The company website, selegic.com. I redesigned and built it on my own."
 status: released
 role: "Designed and built it"
