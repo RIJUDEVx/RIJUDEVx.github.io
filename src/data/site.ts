@@ -96,7 +96,7 @@ export const experience = {
   company: 'Selegic India',
   role: 'Senior Software Engineer',
   dates: 'Jan 2022 – Present',
-  tldr: 'Created Selegic CRM from scratch and took it to its first release on my own in five months. Now I own its architecture and build its AI layer: streamed chat over records, an agent with permission-bound tools, and proposals a person approves. Also built the company website, Doc Gen and Migrata, which is on Salesforce AppExchange.',
+  tldr: 'Created Selegic CRM from scratch and took it to its first release on my own in five months. Now I own its architecture and build its AI layer: streamed chat over records, an agent with permission-bound tools, and proposals a person approves. I also have four open source projects: Switch to Classic, Paperless, cf-ci and my agent skills.',
   // The long version walks the whole five years, oldest first. Facts and dates from profile/career-facts.md.
   long: [
     { when: '2022', text: 'Joined as an intern. Built Switch to Classic, a Chrome extension for Salesforce that I then maintained for three years, and Remote Tooling: Angular front ends and Node.js services for field-level security and permission sets.' },
