@@ -7,12 +7,12 @@ export const profile = {
   short: 'Riju',
   monogram: 'rd.',
   title: 'Senior Software Engineer',
-  tagline: 'I build the backend that products run on, and lead the team that ships it.',
+  tagline: 'I build the backends that products run on, and bring generative AI into them.',
   company: { name: 'Selegic India', url: 'https://selegic.com' },
-  city: 'Kolkata, India',
+  city: 'Bengaluru, India',
   timezone: 'Asia/Kolkata',
   email: 'rijudev12@gmail.com',
-  workModes: 'Kolkata or Bengaluru · on-site, hybrid or remote',
+  workModes: 'Bengaluru · on-site, hybrid or remote',
 };
 
 export type Link = { label: string; href: string; icon: string; brand?: string };
@@ -36,22 +36,26 @@ export const stackIcons = [
   { label: 'Node.js', icon: 'nodedotjs' },
   { label: 'Hono', icon: 'hono' },
   { label: 'PostgreSQL', icon: 'postgresql' },
-  { label: 'Neon', icon: 'neon' },
   { label: 'Cloudflare Workers', icon: 'cloudflare-workers' },
-  { label: 'Prisma', icon: 'prisma' },
+  { label: 'MongoDB', icon: 'mongodb' },
+  { label: 'Claude', icon: 'claude' },
   { label: 'React', icon: 'react' },
   { label: 'TanStack', icon: 'tanstack' },
+  { label: 'Python', icon: 'python' },
   { label: 'Docker', icon: 'docker' },
   { label: 'GitHub Actions', icon: 'github-actions' },
-  { label: 'Swift', icon: 'swift' },
   { label: 'Salesforce', icon: 'salesforce' },
 ];
 
 // "Before you hire me" chips. Only questions with confirmed answers.
 export const questions = [
   {
-    q: 'What do you actually lead?',
-    a: 'The Selegic CRM team. I set the architecture and priorities, break work into deliverables, review code and mentor the engineers on it.',
+    q: 'What do you own?',
+    a: 'Selegic CRM’s architecture. I created it from scratch, still write most of its code, review pull requests and mentor the engineers working on it.',
+  },
+  {
+    q: 'What have you built with AI?',
+    a: 'The AI layer in Selegic CRM: a chat that streams answers about your records, an agent whose tools only read what the signed-in user can see, and suggested changes that a person accepts, rejects or undoes. The model never writes to a record by itself.',
   },
   {
     q: 'Why backend?',
@@ -63,25 +67,27 @@ export const questions = [
   },
   {
     q: 'Where can you work?',
-    a: 'Kolkata or Bengaluru. On-site, hybrid or remote all work for me.',
+    a: 'Bengaluru. On-site, hybrid or remote all work for me.',
   },
   {
     q: 'Can you still write code?',
-    a: 'Yes, most days. I wrote 323 of the 483 commits in Selegic CRM’s current codebase.',
+    a: 'Yes, most days. I wrote 487 of the 786 commits in the codebase Selegic CRM lives in.',
   },
 ];
 
-export type Status = 'pilot' | 'released' | 'withdrawn' | 'appexchange';
+export type Status = 'pilot' | 'released' | 'withdrawn' | 'appexchange' | 'experimental' | 'opensource';
 export const statusLabel: Record<Status, { text: string; short?: string; tone: 'ok' | 'pilot' | 'past' }> = {
   pilot: { text: 'In pilot', tone: 'pilot' },
   released: { text: 'Released', tone: 'ok' },
   appexchange: { text: 'On AppExchange', tone: 'ok' },
+  experimental: { text: 'Early and experimental', short: 'Experimental', tone: 'pilot' },
+  opensource: { text: 'Open source', tone: 'ok' },
   withdrawn: { text: 'Released, later withdrawn', short: 'Withdrawn', tone: 'past' },
 };
 
 // Inline mentions in the About paragraph that open a preview card.
 export const previews = {
-  crm: { title: 'Selegic CRM', line: 'Multi-tenant CRM platform. Designed it, built v1 alone, now lead the team.', href: '/work/selegic-crm', status: 'pilot' as Status },
+  crm: { title: 'Selegic CRM', line: 'Multi-tenant CRM platform. Created it from scratch, AI layer included.', href: '/work/selegic-crm', status: 'pilot' as Status },
   migrata: { title: 'Migrata', line: 'Automated multi-org Salesforce data migration that replaced manual CPQ deployments.', href: '/work/migrata', status: 'appexchange' as Status },
   internal: { title: 'Selegic Internal', line: 'The company’s time-tracking and project platform, built end to end.', href: '/work/selegic-internal', status: 'released' as Status },
 };
@@ -90,7 +96,7 @@ export const experience = {
   company: 'Selegic India',
   role: 'Senior Software Engineer',
   dates: 'Jan 2022 – Present',
-  tldr: 'Lead the engineering team behind Selegic CRM, a platform I designed and took to its first release on my own in five months. Also built Migrata, now on Salesforce AppExchange, and the company’s time-tracking platform.',
+  tldr: 'Created Selegic CRM from scratch and took it to its first release on my own in five months. Now I own its architecture and build its AI layer: streamed chat over records, an agent with permission-bound tools, and proposals a person approves. Also built Migrata, now on Salesforce AppExchange, Doc Gen and the company website.',
   // The long version walks the whole five years, oldest first. Facts and dates from profile/career-facts.md.
   long: [
     { when: '2022', text: 'Joined as an intern. Built Switch to Classic, a Chrome extension for Salesforce that I then maintained for three years, and Remote Tooling: Angular front ends and Node.js services for field-level security and permission sets.' },
@@ -99,9 +105,10 @@ export const experience = {
     { when: 'Alongside', text: 'Built Migrata, an automated multi-org Salesforce data migration pipeline in Node.js that replaced manual CPQ deployments. It is on AppExchange.' },
     { when: '2024 – 2025', text: 'Started Selegic CRM alone from an empty repository and shipped 1.0.0 in five months. Then rebuilt it as one TypeScript codebase on Cloudflare Workers and PostgreSQL.' },
     { when: '2025 – 2026', text: 'Built Selegic Internal end to end: the time-tracking and project platform the company uses every day, with sign-in, three role tiers and emailed reports.' },
-    { when: '2026', text: 'Built Doc Gen, which turns Salesforce records into DOCX and PDF from a web editor, a public API or a button in Salesforce, with rendering in a Python and LibreOffice container. Opened the CRM to outside developers with a public extension SDK and CLI.' },
-    { when: 'Now', text: 'Lead the Selegic CRM team: set architecture and priorities, review code and mentor engineers. Set up how the team ships: a preview of every change, tests that gate each release, staged rollouts. 236 changes shipped this way since Jul 2026. Cut CRM server response time from 2–7 seconds to under 0.3, and new workspace setup from about 48 seconds to 2–4.' },
+    { when: '2026', text: 'Built Doc Gen, which turns Salesforce records into DOCX and PDF from a web editor, a public API or a button in Salesforce, with rendering in a Python and LibreOffice container. Opened the CRM to outside developers with a public extension SDK and CLI, and redesigned and built selegic.com on my own.' },
+    { when: 'Late 2026', text: 'Built the CRM’s AI layer on TanStack AI and Anthropic Claude. Ask is a chat that streams answers about records. Its agent has five tools that read only what the signed-in user can see. Briefings sum up a record with sources, and proposals suggest updates, tasks and notes that a person accepts, rejects or undoes. Token costs are metered, with a monthly cap per workspace.' },
+    { when: 'Now', text: 'Own the architecture of Selegic CRM, review code and mentor engineers. Set up how changes ship: a preview of every pull request, 5,400+ tests that gate each release, staged rollouts. 283 of my CRM pull requests have merged since Jul 2026. Cut CRM server response time from 2–7 seconds to under 0.3, and new workspace setup from about 48 seconds to 2–4.' },
   ],
 };
 
-export const stack = ['TypeScript', 'Node.js', 'Hono', 'PostgreSQL', 'Cloudflare Workers', 'React', 'TanStack', 'Prisma', 'Docker', 'GitHub Actions', 'Swift', 'Salesforce'];
+export const stack = ['TypeScript', 'Node.js', 'React', 'PostgreSQL', 'MongoDB', 'Generative AI', 'AI agents', 'RAG', 'Model Context Protocol', 'Anthropic Claude', 'Hono', 'Express', 'Cloudflare Workers', 'TanStack', 'Prisma', 'Python', 'Docker', 'GitHub Actions', 'Swift', 'Salesforce'];

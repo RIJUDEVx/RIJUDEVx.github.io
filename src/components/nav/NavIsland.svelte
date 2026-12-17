@@ -41,7 +41,7 @@
   let closeTimer: ReturnType<typeof setTimeout>;
 
   const tickers = $derived([
-    `${time} in kolkata · ${status}`,
+    `${time} in bengaluru · ${status}`,
     'building selegic crm',
     music ? 'now playing: hooghly loop' : 'hover me for the menu',
   ]);

@@ -27,7 +27,7 @@ const s = statusLabel[d.status];
         <div><dt>role</dt><dd>{d.role}</dd></div>
         <div><dt>when</dt><dd>{d.years}</dd></div>
       </dl>
-      {d.live && <a class="pill" href={d.live} target="_blank" rel="noopener" data-sound="tap">Live site <Icon name="arrow" /></a>}
+      {d.live && <a class="pill" href={d.live} target="_blank" rel="noopener" data-sound="tap">{d.live.startsWith('https://github.com/') ? 'Source on GitHub' : 'Live site'} <Icon name="arrow" /></a>}
       {d.stats.length > 0 && (
         <dl class="stats">{d.stats.map((st) => <div><dt>{st.value}</dt><dd class="mono muted">{st.label}</dd></div>)}</dl>
       )}

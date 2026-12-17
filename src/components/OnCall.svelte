@@ -18,7 +18,7 @@
 
   type Slot = { what: string; hits: number; need: number } | null;
   let slots = $state<Slot[]>([null, null, null, null]);
-  let phase = $state<'idle' | 'live' | 'done'>('idle');
+  let phase = $state<'idle' | 'live' | 'paused' | 'done'>('idle');
   let left = $state(SHIFT);
   let uptime = $state(100);
   let fixed = $state(0);
@@ -38,6 +38,22 @@
     line = 'shift started. good luck.'; phase = 'live'; play('open');
     clearInterval(timer);
     timer = window.setInterval(tick, 100);
+  }
+  function pause() {
+    if (phase !== 'live') return;
+    clearInterval(timer); phase = 'paused'; line = 'paused. pager on silent.'; play('tap');
+  }
+  function resume() {
+    if (phase !== 'paused') return;
+    phase = 'live'; line = 'back on shift.'; play('open');
+    clearInterval(timer);
+    timer = window.setInterval(tick, 100);
+  }
+  function stop() {
+    // walk away from the shift: nothing is scored, nothing is saved
+    clearInterval(timer);
+    slots = [null, null, null, null]; left = SHIFT; uptime = 100; fixed = 0;
+    phase = 'idle'; line = 'shift called off. pager is charged.'; play('tap');
   }
   function tick() {
     const dt = 0.1;
@@ -72,14 +88,22 @@
     else play('tap');
   }
   function onKey(e: KeyboardEvent) {
-    if (phase !== 'live' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+      if (phase === 'live') { e.preventDefault(); pause(); return; }
+      if (phase === 'paused') { e.preventDefault(); resume(); return; }
+    }
+    if (phase !== 'live') return;
     const i = '1234'.indexOf(e.key);
     if (i >= 0) { e.preventDefault(); fix(i); }
   }
 
   onMount(() => {
     try { const b = parseFloat(localStorage.getItem('rd:oncall') ?? ''); if (!Number.isNaN(b)) best = b; } catch {}
-    return () => clearInterval(timer);
+    // switching tabs mid-shift pauses it instead of quietly burning uptime
+    const onHide = () => { if (document.hidden) pause(); };
+    document.addEventListener('visibilitychange', onHide);
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', onHide); };
   });
 </script>
 
@@ -89,7 +113,10 @@
   <div class="hud mono">
     <span>uptime <b class:bad={uptime < 99}>{uptime.toFixed(2)}%</b></span>
     <span>fixed <b>{fixed}</b></span>
-    <span class="clock">{phase === 'live' ? `${left.toFixed(1)}s left` : best !== null ? `best ${best.toFixed(2)}%` : '30 second shift'}</span>
+    <span class="clock">{phase === 'live' || phase === 'paused' ? `${left.toFixed(1)}s left` : best !== null ? `best ${best.toFixed(2)}%` : '30 second shift'}</span>
+    {#if phase === 'live'}
+      <button class="ctl mono" onclick={pause} aria-label="Pause the shift (Esc)" data-cursor="pause">pause</button>
+    {/if}
   </div>
   <div class="time" aria-hidden="true"><i style={`scale:${left / SHIFT} 1`}></i></div>
 
@@ -111,13 +138,22 @@
 
   {#if phase !== 'live'}
     <div class="veil">
-      {#if phase === 'done'}
+      {#if phase === 'paused'}
+        <p class="score">{left.toFixed(1)}<span>s left</span></p>
+        <p class="sub">Shift paused at {uptime.toFixed(2)}% uptime, {fixed} fixed. Nothing breaks while you're away.</p>
+        <div class="acts">
+          <button class="go" onclick={resume} data-cursor="go">resume</button>
+          <button class="go ghost" onclick={stop} data-cursor="stop">end shift</button>
+        </div>
+      {:else if phase === 'done'}
         <p class="score">{uptime.toFixed(2)}<span>% uptime</span></p>
         <p class="sub">{fixed} incidents fixed. {verdict}</p>
       {:else}
         <p class="sub">Things will break. Click a red server to fix it, or press <kbd class="mono">1</kbd>–<kbd class="mono">4</kbd>. Some need more than one go.</p>
       {/if}
-      <button class="go" onclick={start} data-cursor="go">{phase === 'done' ? 'take another shift' : 'start the shift'}</button>
+      {#if phase !== 'paused'}
+        <button class="go" onclick={start} data-cursor="go">{phase === 'done' ? 'take another shift' : 'start the shift'}</button>
+      {/if}
     </div>
   {/if}
 </div>
@@ -127,6 +163,8 @@
   .hud { display: flex; gap: 18px; padding: 10px 14px; font-size: 0.6875rem; color: var(--muted); }
   .hud b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; } .hud b.bad { color: var(--danger); }
   .clock { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .ctl { margin: -3px -6px -3px 0; padding: 2px 8px; border: 1px solid var(--rule-strong); border-radius: 999px; background: none; color: var(--muted); font-size: 0.6875rem; cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+  .ctl:hover { color: var(--ink); border-color: var(--ink); }
   .time { height: 2px; background: var(--rule); } .time i { display: block; height: 100%; background: var(--accent); transform-origin: left; transition: scale 0.1s linear; }
 
   .rack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 16px; }
@@ -161,6 +199,8 @@
   .sub kbd { font-size: 0.6875rem; border: 1px solid var(--rule-strong); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; }
   .go { margin-top: 6px; padding: 9px 18px; border-radius: 999px; border: 0; cursor: pointer; font: inherit; font-size: 0.875rem; font-weight: 500; background: var(--ink); color: var(--paper); transition: transform 0.2s var(--ease); }
   .go:hover { transform: translateY(-1px) scale(1.03); }
+  .acts { display: flex; gap: 8px; }
+  .go.ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule-strong); }
   @media (max-width: 760px) { .rack { grid-template-columns: 1fr 1fr; } .srv { min-height: 104px; } .srv kbd { display: none; } }
   @media (prefers-reduced-motion: reduce) { .srv.down, .leds i { animation: none !important; } }
 </style>

@@ -17,8 +17,8 @@ export function homeMarkdown(origin: string, work: Work[]): string {
   add(`# ${profile.name}`);
   add(`> ${profile.title} at ${profile.company.name}. ${profile.tagline}`);
   add(
-    `**Role:** ${profile.title} at ${profile.company.name}. Backend-focused full stack engineer. Leads the Selegic CRM team.`,
-    `**Location:** Kolkata, India. Open to on-site, hybrid or remote. Looking for Senior or Lead Full Stack or Backend roles in Kolkata or Bengaluru.`,
+    `**Role:** ${profile.title} at ${profile.company.name}. Backend-focused full stack engineer. Created Selegic CRM, including its AI layer, and owns its architecture.`,
+    `**Location:** Bengaluru, India. Open to on-site, hybrid or remote. Looking for Senior Full Stack, Backend or GenAI roles.`,
     `**Email:** ${profile.email}`,
     `**Links:** [GitHub](${link('GitHub')}) · [LinkedIn](${link('LinkedIn')}) · [X](${link('X')}) · [Resume (PDF)](${origin}/resume.pdf)`,
   );
@@ -68,7 +68,7 @@ export function workMarkdown(origin: string, entry: Work): string {
   add(`# ${d.title}`);
   add(`**Status:** ${statusLabel[d.status].text} · **Role:** ${d.role} · **When:** ${d.years}`);
   add(`**Stack:** ${d.stack.join(', ')}`);
-  if (d.live) add(`**Live site:** ${d.live}`);
+  if (d.live) add(`**${d.live.startsWith('https://github.com/') ? 'Source' : 'Live site'}:** ${d.live}`);
   add(`By [${profile.name}](${origin}/)`);
   add(d.summary);
   if (d.stats.length) add(...d.stats.map((s) => `- **${s.value}** ${s.label}`));

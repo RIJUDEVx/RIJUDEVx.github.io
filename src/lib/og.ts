@@ -127,7 +127,7 @@ export function homeCard(): Node {
       el('div', { fontWeight: 600, fontSize: 92, color: colors.paper, letterSpacing: -4.2, lineHeight: 0.98 }, 'Riju Dev'),
       el('div', { fontWeight: 600, fontSize: 92, color: colors.paper, letterSpacing: -4.2, lineHeight: 0.98 }, 'Purkayastha'),
     ]),
-    el('div', { fontFamily: MONO, fontSize: 20, color: colors.muted }, 'Kolkata, India'),
+    el('div', { fontFamily: MONO, fontSize: 20, color: colors.muted }, 'Bengaluru, India'),
   ]);
   return el('div', { position: 'relative', width: W, height: H, background: colors.ink, fontFamily: SANS, overflow: 'hidden' }, [
     dotGrid(W, H),
@@ -164,9 +164,11 @@ export function workCard(data: {
   );
   const title = el('div', { fontWeight: 500, fontSize: 84, color: colors.paper, letterSpacing: -2.9, lineHeight: 1.05, marginTop: 28 }, data.title);
   const summary = el('div', { fontWeight: 400, fontSize: 27, color: colors.text, lineHeight: 1.4, marginTop: 20, maxWidth: 900 }, data.summary);
+  // The card font has no arrow glyph, and before/after values need a smaller size to stay on one line.
+  const statSize = data.stats.slice(0, 3).some((s) => s.value.includes('→')) ? 40 : 56;
   const stats = data.stats.slice(0, 3).map((s) =>
     el('div', { flexDirection: 'column' }, [
-      el('div', { fontWeight: 500, fontSize: 56, color: colors.paper, letterSpacing: -1.6, lineHeight: 1.1 }, s.value),
+      el('div', { fontWeight: 500, fontSize: statSize, color: colors.paper, letterSpacing: -0.03 * statSize, lineHeight: 1.1, whiteSpace: 'nowrap' }, s.value.replace('→', 'to')),
       el('div', { fontFamily: MONO, fontSize: 16, color: colors.muted, marginTop: 8 }, s.label),
     ]),
   );

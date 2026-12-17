@@ -44,7 +44,7 @@
 
     return {
       hero: `${h12}:${minute} ${ampm} · ${weekday.toLowerCase()}`,
-      footer: `Kolkata ${String(hour).padStart(2, '0')}:${minute} IST`,
+      footer: `Bengaluru ${String(hour).padStart(2, '0')}:${minute} IST`,
       status,
       state,
     };
@@ -67,10 +67,10 @@
       <span class="mono time">{snap.hero}</span>
       <span class="status"><span class="dot" data-state={snap.state} aria-hidden="true"></span>{snap.status}</span>
     {:else}
-      <span class="mono">Kolkata time</span>
+      <span class="mono">Bengaluru time</span>
     {/if}
   {:else}
-    <span class="mono">{snap ? snap.footer : 'Kolkata time'}</span>
+    <span class="mono">{snap ? snap.footer : 'Bengaluru time'}</span>
   {/if}
 </span>
 

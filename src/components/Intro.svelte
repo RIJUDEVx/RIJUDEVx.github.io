@@ -142,7 +142,7 @@
           <span class="word" aria-hidden="true">{#each word as l}<span class="ch" style:--i={l.i}>{l.ch}</span>{/each}</span>
         {/each}
       </p>
-      <p class="caption mono">senior software engineer · kolkata</p>
+      <p class="caption mono">senior software engineer · bengaluru</p>
     </div>
     <!-- Second visit, fourth, sixth…: a terminal logging you back in. -->
     <div class="stage v-boot mono" aria-hidden="true">

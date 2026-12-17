@@ -19,7 +19,7 @@ const work = defineCollection({
     area: z.string().default('Platform'),
     order: z.number(),
     summary: z.string(),
-    status: z.enum(['pilot', 'released', 'withdrawn', 'appexchange']),
+    status: z.enum(['pilot', 'released', 'withdrawn', 'appexchange', 'experimental', 'opensource']),
     role: z.string(),
     years: z.string(),
     live: z.string().url().optional(),

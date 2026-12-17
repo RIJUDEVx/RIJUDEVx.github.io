@@ -37,13 +37,15 @@ const P = Object.fromEntries(work.map((w) => [w.id, {
 }]));
 const hash = (id: string) => { let h = 2166136261; for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0).toString(16).padStart(8, '0').slice(0, 7); };
 // Git decoration for the projects log: refs beside the title, and which commits sit on a side branch.
-// Latest release tag of each project, read from its repository on 12 Nov 2026. Migrata and Remote Tooling have no tags.
-const tags: Record<string, string> = { 'selegic-crm': 'crm-v1.0.0-alpha.7', 'selegic-internal': 'v1.6.0', 'doc-gen': 'v1.0.0-beta.9', 'switch-to-classic': 'v1.4', 'attenta-ios': '1.0.6.9' };
-const sideBranch = new Set(['selegic-internal', 'doc-gen', 'attenta-ios']);
+// Latest release tag of each project, read from its repository on 18 Dec 2026 (CRM and Doc Gen; the rest on 12 Nov 2026). The others have no tags.
+const tags: Record<string, string> = { 'selegic-crm': 'crm-v1.0.0-alpha.17', 'selegic-internal': 'v1.6.0', 'doc-gen': 'v1.0.0-beta.10', 'switch-to-classic': 'v1.4', 'attenta-ios': '1.0.6.9' };
+const sideBranch = new Set(['selegic-internal', 'doc-gen', 'attenta-ios', 'cf-ci', 'paperless']);
 const social = links.filter((l) => l.brand);
+// Link-preview loop (see docs/og-video.md). Seo.astro emits the og:video tags from this.
+const homeVideo = { url: '/og/home.mp4', type: 'video/mp4', width: 1200, height: 630 };
 const keys = stackIcons.map((s) => ({ label: s.label, icon: s.icon }));
 ---
-<Base page="home" faq={questions}>
+<Base page="home" faq={questions} video={homeVideo}>
   <Intro slot="intro" client:load name={profile.name} />
 
   <section class="hero" id="top">
@@ -57,9 +59,9 @@ const keys = stackIcons.map((s) => ({ label: s.label, icon: s.icon }));
       <p class="eyebrow"><span class="mono">@{profile.handle}</span><span class="sep">/</span><Icon name="pin" />{profile.city}<span class="sep dt">·</span><span class="when"><Icon name="clock" /><Clock client:load variant="hero" /></span></p>
     </div>
     <h1>
-      <span class="ln">I'm Riju. I build backend platforms,</span>{' '}
-      <span class="ln">Salesforce tooling and native apps,</span>{' '}
-      <em class="ln">and lead the team behind Selegic CRM.</em>
+      <span class="ln">I'm Riju. I build backend platforms</span>{' '}
+      <span class="ln">and the AI features inside them.</span>{' '}
+      <em class="ln">I created Selegic CRM from scratch.</em>
     </h1>
     <p class="sub">{profile.title} at <a href={profile.company.url} target="_blank" rel="noopener">Selegic India</a> <span class="nw">· ~5 years</span> <span class="nw">· {work.length} projects</span></p>
     <div class="cta">
@@ -76,7 +78,7 @@ const keys = stackIcons.map((s) => ({ label: s.label, icon: s.icon }));
     <div class="body about">
       <div class="story">
         <p class="tagline">{profile.tagline}</p>
-        <p class="lede">I started at Selegic as an intern in January 2022, building a Chrome extension <span class="nw">(<Peek client:visible {...P['switch-to-classic']}>Switch to Classic</Peek>)</span> and Salesforce admin tools. Since then I've worked on native iOS apps <span class="nw">(<Peek client:visible {...P['attenta-ios']}>Attenta</Peek>),</span> built{' '}<Peek client:visible {...P['migrata']}>Migrata</Peek> for Salesforce AppExchange and the company's{' '}<Peek client:visible {...P['selegic-internal']}>time-tracking platform</Peek>, and designed{' '}<Peek client:visible {...P['selegic-crm']}>Selegic CRM</Peek>, which I now lead.</p>
+        <p class="lede">I started at Selegic as an intern in January 2022, building a Chrome extension <span class="nw">(<Peek client:visible {...P['switch-to-classic']}>Switch to Classic</Peek>)</span> and Salesforce admin tools. Since then I've worked on native iOS apps <span class="nw">(<Peek client:visible {...P['attenta-ios']}>Attenta</Peek>),</span> built{' '}<Peek client:visible {...P['migrata']}>Migrata</Peek> for Salesforce AppExchange and the company's{' '}<Peek client:visible {...P['selegic-internal']}>time-tracking platform</Peek>, and created{' '}<Peek client:visible {...P['selegic-crm']}>Selegic CRM</Peek> from scratch. Lately I've been building its AI layer: a chat that answers from your records, and an agent that can suggest changes but never make them without a person saying yes.</p>
       </div>
     </div>
   </section>

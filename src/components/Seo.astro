@@ -9,9 +9,8 @@ interface Props {
   page?: 'home' | 'work';
   work?: WorkMeta;
   faq?: FaqItem[];
-  // Optional og:video. Nothing passes this yet. A short screen recording can be
-  // added at public/og/home.mp4 and passed as
-  // video={{ url: '/og/home.mp4', type: 'video/mp4', width: 1280, height: 720 }}.
+  // Optional og:video. The home page passes public/og/home.mp4 (MP4, served with
+  // byte ranges by GitHub Pages). Only og:video tags are emitted; twitter:player is not needed.
   video?: VideoMeta;
 }
 
@@ -34,7 +33,7 @@ const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || 'q
 const personId = `${origin}/#person`;
 const websiteId = `${origin}/#website`;
 const homeUrl = `${origin}/`;
-const bio = 'Backend-focused full stack engineer. Senior Software Engineer at Selegic India, leads the Selegic CRM team.';
+const bio = 'Backend-focused full stack engineer. Senior Software Engineer at Selegic India, creator of Selegic CRM and its AI layer.';
 
 // JSON-LD. Built only from site.ts and career-facts.md.
 const person = {
@@ -49,8 +48,8 @@ const person = {
   email: `mailto:${profile.email}`,
   address: {
     '@type': 'PostalAddress',
-    addressLocality: 'Kolkata',
-    addressRegion: 'West Bengal',
+    addressLocality: 'Bengaluru',
+    addressRegion: 'Karnataka',
     addressCountry: 'IN',
   },
   worksFor: { '@type': 'Organization', name: profile.company.name, url: profile.company.url },
